@@ -1,8 +1,11 @@
-# MinosGuard 1.3.0
+# MinosGuard 1.3.1
 适用于 Apple Silicon、macOS 14 及以上的第三方菜单栏控制器。请先安装 Minos。
-[下载 macOS 安装包](https://github.com/zhangzhangluzi/minosguard/releases/download/v1.3.0/MinosGuard-1.3.0-macOS-arm64.pkg) · [查看 SHA-256](https://github.com/zhangzhangluzi/minosguard/releases/download/v1.3.0/SHA256SUMS.txt)
+[下载 macOS 安装包](https://github.com/zhangzhangluzi/minosguard/releases/download/v1.3.1/MinosGuard-1.3.1-macOS-arm64.pkg) · [查看 SHA-256](https://github.com/zhangzhangluzi/minosguard/releases/download/v1.3.1/SHA256SUMS.txt)
 **本版应用采用本地临时签名，安装包未使用 Developer ID 签名，未经 Apple 公证。** macOS 可能阻止安装。请核对来源和摘要，保留系统安全保护。
+## 1.3.1 修复
+修复跨日同步时短暂出现的工作进程退出后，控制器提前待机的问题。同步期间会继续等待当天有效回执，已有任务在运行时避免重复启动。保留 15 条限额和异常超时保护。
 ## 安装和升级
+从 1.3.0 升级会保留有效授权、当日进度和原有系统登录项。更新控制器不会主动补跑今天已错过的启动。请查看菜单栏状态。
 用平时运行 Minos 的账户双击 .pkg，按系统向导完成管理员授权。应用安装到当前用户的「应用程序」文件夹。
 - 新装默认关闭控制功能。请在菜单栏 M → 管理权限中选择并保存。
 - 从 1.0、1.0.1、1.1.0 升级时保持旧版运行。先选择「仅限额保护」或「同时启用跨日启动」。取消会中止安装并保留旧版。
@@ -15,4 +18,4 @@
 ## 维护
 「检查更新」手动查询 GitHub，发现新版后可前往发布页下载。「卸载 MinosGuard」会移走应用、进度、授权记录、日志和旧版备份，保留 Minos 和 Codex。
 ## 验证范围
-已做隔离安装脚本、升级回滚、授权、界面及计数逻辑测试。隔离副本未注册登录项，系统返回未找到服务。未实测干净账户的管理员安装、系统授权弹窗、重新登录启动或真实跨日任务。
+已通过跨日故障回放、延迟回执、超时、限额保护、界面和八种安装与回滚测试。已在四台 Mac 上从 1.3.0 升级，确认运行中的 Minos 进程未重启，系统登录项仍获允许。新版尚待真实跨日和重新登录验证。
